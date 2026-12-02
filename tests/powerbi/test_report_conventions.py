@@ -48,6 +48,8 @@ class ModelObject:
     name: str
     hidden: bool = False
     expression: str = ""
+    # The hidden "Fields" column of a field parameter: Desktop binds it next to the visible one.
+    parameter_fields: bool = False
 
 
 def parse_model() -> dict[tuple[str, str], ModelObject]:
@@ -70,7 +72,9 @@ def parse_model() -> dict[tuple[str, str], ModelObject]:
                 current.expression += "\n" + line.strip()
             elif current and line == "\t\tisHidden":
                 current.hidden = True
-            elif not line.startswith("\t\t"):
+            elif current and line.startswith("\t\textendedProperty ParameterMetadata"):
+                current.parameter_fields = True
+            elif line.strip() and not line.startswith("\t\t"):
                 current = None
     return objects
 
@@ -179,7 +183,7 @@ def test_every_field_exists_in_the_model_and_is_visible(model):
             where = f"{path.relative_to(POWERBI)}: {entity}[{prop}]"
             if found is None or found.kind != kind.lower():
                 missing.append(where)
-            elif found.hidden:
+            elif found.hidden and not found.parameter_fields:
                 hidden.append(where)
     assert missing == []
     assert hidden == []

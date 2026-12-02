@@ -3,9 +3,9 @@
   "name": "market_slicer",
   "position": {
     "x": 960,
-    "y": 24,
+    "y": 0,
     "z": 3000,
-    "height": 56,
+    "height": 80,
     "width": 296,
     "tabOrder": 3000
   },

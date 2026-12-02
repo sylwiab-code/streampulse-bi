@@ -234,7 +234,7 @@ Each phase ends with a merged PR (or a series of PRs), updated docs, and green C
 
 ### Phase 6 — Reports and Dashboards (PBIR)
 
-- Pages: Executive Overview, Subscriptions and Churn, Cohorts and Retention, Content Engagement, Market Deep Dive.
+- Pages: Executive Overview, Subscriptions and Churn, Cohorts and Retention, Content Engagement, Market Deep Dive. (Subscriptions and Churn became two pages, Subscriptions and Trials and Churn and Payments; see ADR-012.)
 - Theme JSON and `docs/standards/report-design.md` (layout grid, colors, number formats, accessibility).
 - Drillthrough, tooltips, bookmarks only where they add value.
 - PBI Inspector rules for report standards.

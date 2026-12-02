@@ -37,7 +37,7 @@ exposures:
     maturity: medium
     description: >
       Power BI report (PBIR, ADR-012) with the pages Executive Overview, Subscriptions and
-      Churn, Cohorts and Retention, and Market Deep Dive.
+      Trials, Churn and Payments, Cohorts and Retention, and Market Deep Dive.
     owner:
       name: Global BI
     depends_on:

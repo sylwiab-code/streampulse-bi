@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "kpi_cards",
+  "position": {
+    "x": 24,
+    "y": 96,
+    "z": 4000,
+    "height": 88,
+    "width": 1232,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscribers Daily"
+                    }
+                  },
+                  "Property": "Active Subscribers"
+                }
+              },
+              "queryRef": "Subscribers Daily.Active Subscribers",
+              "nativeQueryRef": "Active Subscribers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trial Conversion"
+                    }
+                  },
+                  "Property": "Trials Started"
+                }
+              },
+              "queryRef": "Trial Conversion.Trials Started",
+              "nativeQueryRef": "Trials Started"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trial Conversion"
+                    }
+                  },
+                  "Property": "Trial Conversion Rate"
+                }
+              },
+              "queryRef": "Trial Conversion.Trial Conversion Rate",
+              "nativeQueryRef": "Trial Conversion Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MRR Movements"
+                    }
+                  },
+                  "Property": "MRR Change (EUR)"
+                }
+              },
+              "queryRef": "MRR Movements.MRR Change (EUR)",
+              "nativeQueryRef": "MRR Change (EUR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MRR Movements"
+                    }
+                  },
+                  "Property": "MRR Movement Customers"
+                }
+              },
+              "queryRef": "MRR Movements.MRR Movement Customers",
+              "nativeQueryRef": "MRR Movement Customers"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cards'"
+                }
+              }
+            },
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
+                }
+              }
+            },
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'aboveValue'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Subscription and trial KPIs for the selected period: active subscribers, trials started, trial conversion rate, MRR change in EUR, and customers with an MRR movement.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

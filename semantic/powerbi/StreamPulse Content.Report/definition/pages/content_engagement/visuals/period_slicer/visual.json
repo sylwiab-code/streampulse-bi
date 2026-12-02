@@ -3,9 +3,9 @@
   "name": "period_slicer",
   "position": {
     "x": 648,
-    "y": 24,
+    "y": 0,
     "z": 2000,
-    "height": 56,
+    "height": 80,
     "width": 296,
     "tabOrder": 2000
   },

@@ -27,27 +27,34 @@ Headline KPIs for management, across all markets.
 | EX-03 | What moved MRR in the month: new, reactivation, expansion, contraction, churn, or exchange rates? | MRR Change (EUR) by Movement Type | `executive_overview/mrr_bridge`, `mrr_month_tooltip/tooltip_movements` | All movement types together, including fx_effect, equal closing minus opening MRR |
 | EX-04 | Is ARPU rising or falling? | ARPU (EUR); ARPU by month in the KPI explorer | `executive_overview/kpi_cards`, `executive_overview/kpi_explorer` | MRR / active subscribers at the end of the period |
 | EX-05 | How many people are in a free trial, and what share of trials convert to paid? | Trialists, Trial Conversion Rate | `executive_overview/kpi_cards` | |
-| EX-06 | What is the monthly churn rate? | Monthly Churn Rate; by month in the KPI explorer | `executive_overview/kpi_cards`, `executive_overview/kpi_explorer` | Details on page 2 |
+| EX-06 | What is the monthly churn rate? | Monthly Churn Rate; by month in the KPI explorer | `executive_overview/kpi_cards`, `executive_overview/kpi_explorer` | Details on Churn and Payments |
 | EX-07 | Which markets contribute most to subscribers and MRR? | Active Subscribers, MRR (EUR) by Market | `executive_overview/market_scorecard` | Drill through to Market Deep Dive |
 | EX-08 | How does a selected KPI develop over time for a selected dimension? | KPI Selector (Active Subscribers, MRR, ARPU, churn rate, trial conversion, watch hours) by Dimension Selector (Market, Plan, Tier, Billing Period, Acquisition Channel) | `executive_overview/kpi_explorer` | A KPI and a dimension that are not related show one value for all members (for example churn rate by Plan) |
 
-### 2. Subscriptions and Churn
+### 2. Subscriptions and Trials
 
-Where subscribers come from and why they leave.
+Where subscribers and MRR come from: trials, MRR movements, and the plan mix.
 
 | ID | Question | Answered with | Visual | Notes |
 |---|---|---|---|---|
-| SC-01 | How many subscribers churn each month, and how many of them are voluntary and involuntary? | Churned Subscribers, Voluntary Churn, Involuntary Churn | `subscriptions_churn/kpi_cards`, `subscriptions_churn/churn_by_type` | Expired trials are not churn |
-| SC-02 | How does the monthly churn rate develop, and how does it differ between markets? | Monthly Churn Rate by month and Market | `subscriptions_churn/churn_rate_by_market` | Churn exists per market and month only |
-| SC-03 | How much MRR do we gain and lose per movement type, by market and acquisition channel? | MRR Change (EUR) by Movement Type and Acquisition Channel; market through the slicer | `subscriptions_churn/mrr_movements`, `subscriptions_churn/mrr_change_by_channel` | |
-| SC-04 | How many customers had each type of MRR movement? | MRR Movement Customers by Movement Type | `subscriptions_churn/mrr_movements` | |
-| SC-05 | What share of payment attempts fail, and for which reasons? | Payment Failure Rate; Failed Payment Attempts by Failure Reason | `subscriptions_churn/kpi_cards`, `subscriptions_churn/failed_by_reason` | Failed payments lead to involuntary churn when retries fail |
-| SC-06 | How often do retries recover a failed payment? | Payment Failure Rate by Attempt Number | `subscriptions_churn/failure_by_attempt` | 1 = first attempt, 2-3 = retries |
-| SC-07 | How many trials start each month, and how many convert, expire, or are still open? | Trials Started, Trial Conversion Rate; Trials Converted, Trials Expired, Open Trials by trial start month | `subscriptions_churn/kpi_cards`, `subscriptions_churn/trials_by_outcome` | |
-| SC-08 | Which acquisition channels and campaigns convert trials best? | Trials Started, Trial Conversion Rate by Acquisition Channel and Campaign | `subscriptions_churn/trial_conversion_by_channel` | Campaigns exist for paid channels only |
-| SC-09 | What is the plan mix of our subscribers (tier and billing period)? | Active Subscribers by Tier and Billing Period | `subscriptions_churn/plan_mix` | |
+| SC-03 | How much MRR do we gain and lose per movement type, by market and acquisition channel? | MRR Change (EUR) by Movement Type and Acquisition Channel; market through the slicer | `subscriptions_trials/mrr_movements`, `subscriptions_trials/mrr_change_by_channel` | |
+| SC-04 | How many customers had each type of MRR movement? | MRR Movement Customers by Movement Type | `subscriptions_trials/mrr_movements` | |
+| SC-07 | How many trials start each month, and how many convert, expire, or are still open? | Trials Started, Trial Conversion Rate; Trials Converted, Trials Expired, Open Trials by trial start month | `subscriptions_trials/kpi_cards`, `subscriptions_trials/trials_by_outcome` | |
+| SC-08 | Which acquisition channels and campaigns convert trials best? | Trials Started, Trial Conversion Rate by Acquisition Channel and Campaign | `subscriptions_trials/trial_conversion_by_channel` | Campaigns exist for paid channels only |
+| SC-09 | What is the plan mix of our subscribers (tier and billing period)? | Active Subscribers by Tier and Billing Period | `subscriptions_trials/plan_mix` | |
 
-### 3. Cohorts and Retention
+### 3. Churn and Payments
+
+Why subscribers leave: voluntary and involuntary churn, and the failed payments behind involuntary churn.
+
+| ID | Question | Answered with | Visual | Notes |
+|---|---|---|---|---|
+| SC-01 | How many subscribers churn each month, and how many of them are voluntary and involuntary? | Churned Subscribers, Voluntary Churn, Involuntary Churn | `churn_payments/kpi_cards`, `churn_payments/churn_by_type` | Expired trials are not churn |
+| SC-02 | How does the monthly churn rate develop, and how does it differ between markets? | Monthly Churn Rate by month and Market | `churn_payments/churn_rate_by_market` | Churn exists per market and month only |
+| SC-05 | What share of payment attempts fail, and for which reasons? | Payment Failure Rate; Failed Payment Attempts by Failure Reason | `churn_payments/kpi_cards`, `churn_payments/failed_by_reason` | Failed payments lead to involuntary churn when retries fail |
+| SC-06 | How often do retries recover a failed payment? | Payment Failure Rate by Attempt Number | `churn_payments/failure_by_attempt` | 1 = first attempt, 2-3 = retries |
+
+### 4. Cohorts and Retention
 
 How long customers stay, by the month of their first payment.
 
@@ -72,7 +79,7 @@ One market at a time, in its own currency, for market teams (row-level security 
 
 ## StreamPulse Content
 
-### 4. Content Engagement
+### 6. Content Engagement
 
 What subscribers watch. The report uses no financial measures, so the `Content Analyst` role can use all of it.
 

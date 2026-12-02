@@ -3,9 +3,9 @@
   "name": "page_title",
   "position": {
     "x": 24,
-    "y": 24,
+    "y": 0,
     "z": 1000,
-    "height": 56,
+    "height": 80,
     "width": 608,
     "tabOrder": 1000
   },

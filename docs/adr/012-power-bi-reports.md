@@ -46,12 +46,14 @@ All options marked "Chosen" above, decided together on 2026-12-02.
 
 | Report | Pages | Audience |
 |---|---|---|
-| StreamPulse Executive | Executive Overview, Subscriptions and Churn, Cohorts and Retention, Market Deep Dive (also a drillthrough target), MRR Month (tooltip, hidden) | Management (`Global`) and market teams (`Market`) |
+| StreamPulse Executive | Executive Overview, Subscriptions and Trials, Churn and Payments, Cohorts and Retention, Market Deep Dive (also a drillthrough target), MRR Month (tooltip, hidden) | Management (`Global`) and market teams (`Market`) |
 | StreamPulse Content | Content Engagement, Title Detail (drillthrough, hidden) | Content team (`Content Analyst`, `Global`) |
 
 **Period.** "Last complete month" is a relative date slicer on `'Date'[Date]` set to the last calendar month, so the default moves with the calendar without a model change. Cards, breakdowns, and the MRR bridge follow the slicer. Trend visuals ignore it (visual interactions set to no filter) and show the last 24 complete months through a visual-level relative date filter, which also leaves out the launch month and the partial current month. The slicer is relative to today, not to the last loaded day: if a load is late, the last month shows the data loaded so far, and the snapshot KPIs show the last loaded day.
 
 **Theme.** Six categorical colours, validated for colour-vision deficiency (worst adjacent ΔE 13.7) and at least 3:1 against the white visual background; blue and orange for gains and losses (never green and red); a one-hue blue gradient for the cohort heatmap; Segoe UI; no shadows; markers on lines. The values and the rules are in [docs/standards/report-design.md](../standards/report-design.md).
+
+**Update after the owner's Desktop pass (2026-12-02).** The PLAN page Subscriptions and Churn had too many visuals, so the owner split it into two pages: **Subscriptions and Trials** (trial conversion, MRR movements, plan mix; it stays page 2, as decided for trial conversion) and **Churn and Payments** (churn by type and market, failed payments). The business question IDs are unchanged. The header band of every page is 80 px high, from the owner's layout.
 
 ### Consequences
 

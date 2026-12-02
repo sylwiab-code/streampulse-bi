@@ -5,7 +5,7 @@ Power BI project (PBIP) with the semantic model in TMDL and two reports in PBIR.
 | Path | Content |
 |---|---|
 | `StreamPulse.SemanticModel/definition/` | TMDL: tables, relationships, roles, perspectives, cultures, parameters |
-| `StreamPulse Executive.pbip`, `StreamPulse Executive.Report/` | Executive report (PBIR): Executive Overview, Subscriptions and Churn, Cohorts and Retention, Market Deep Dive |
+| `StreamPulse Executive.pbip`, `StreamPulse Executive.Report/` | Executive report (PBIR): Executive Overview, Subscriptions and Trials, Churn and Payments, Cohorts and Retention, Market Deep Dive |
 | `StreamPulse Content.pbip`, `StreamPulse Content.Report/` | Content report (PBIR): Content Engagement and Title Detail, usable by the `Content Analyst` role |
 | `connection.py` | Sets or resets the Snowflake host parameter |
 | `bpa-rules.json`, `run_bpa.py` | Project rules for the Best Practice Analyzer, and the script that runs it |

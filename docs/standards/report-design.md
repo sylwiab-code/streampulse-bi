@@ -7,7 +7,8 @@ Conventions for the Power BI reports in [`semantic/powerbi/`](../../semantic/pow
 | Report | Page (`name`) | Purpose |
 |---|---|---|
 | StreamPulse Executive | Executive Overview (`executive_overview`) | Headline KPIs, MRR bridge, markets, KPI explorer |
-| | Subscriptions and Churn (`subscriptions_churn`) | Churn, MRR movements, payments, trials, plan mix |
+| | Subscriptions and Trials (`subscriptions_trials`) | Trials and trial conversion, MRR movements, plan mix |
+| | Churn and Payments (`churn_payments`) | Voluntary and involuntary churn, failed payments and retries |
 | | Cohorts and Retention (`cohorts_retention`) | Cohort heatmap, cohort size, retention curve |
 | | Market Deep Dive (`market_deep_dive`) | One market in local currency; drillthrough target on Market |
 | | MRR Month (`mrr_month_tooltip`, hidden) | Tooltip on the MRR trend: the month's movements |
@@ -23,12 +24,12 @@ The Content report contains no measure that reads a financial column, so it work
 
   | Band | y | Height | Content |
   |---|---|---|---|
-  | Header | 24 | 56 | Page title text box (6 columns), period slicer and market slicer (3 columns each) |
+  | Header | 0 | 80 | Page title text box (6 columns), period slicer and market slicer (3 columns each) |
   | KPI row | 96 | 88 | One card visual with up to 7 values |
-  | Row 1 | 200 | 240 | 2, 3, or 4 visuals |
-  | Row 2 | 456 | 240 | 2 to 5 visuals |
+  | Row 1 | 200 | 240 | 2 or 3 visuals |
+  | Row 2 | 456 | 240 | 2 or 3 visuals |
 
-- At most 12 data visuals per page (slicers, text boxes, and buttons not counted) and 8 fields per visual **(Inspector)**.
+- At most 12 data visuals per page (slicers, text boxes, and buttons not counted) and 8 fields per visual **(Inspector)**; aim for 4 to 6, so that each visual is wide enough to read. When a page needs more, split it by question, as Subscriptions and Churn was.
 - Tab order follows the reading order: top to bottom, left to right. Every visual has one **(Inspector)**.
 
 ## Colours
@@ -94,12 +95,15 @@ Reports are written as PBIR text and saved once by Power BI Desktop, whose save 
 2. Run `uv run pytest tests/powerbi` and `uv run python semantic/powerbi/run_inspector.py` (Docker).
 3. Run `uv run python semantic/powerbi/connection.py set`, open the report's `.pbip` in Desktop, check every changed page, adjust the layout, and save. Close Desktop.
 4. Review the diff Desktop made, keep what was intended, and run the checks again.
+5. Save with the first page active: the service opens a report on the page that was active when it was saved **(tested)**.
 
 Notes:
 
 - If you change files while Desktop has the project open, close it **without saving**, or it overwrites them.
 - Desktop writes the newest `visualContainer` schema version, which can be newer than the published one; text edits use the newest published version and Desktop upgrades it on save.
 - Desktop may add a copy of its base theme under `StaticResources/SharedResources/BaseThemes`; keep it.
+- Desktop may add Q&A linguistic metadata to `cultures/en-US.tmdl` (thousands of lines); the project does not use Q&A, so restore that file before committing.
+- Desktop writes theme values it already has (for example the white background) as literal colours when a visual's formatting is reset; remove them, so that the theme stays the only source of colours.
 - After renaming a page or visual folder, restart Desktop.
 - A new visual needs a row in [business-questions.md](../guides/business-questions.md): every data visual answers a question **(tested)**.
 
