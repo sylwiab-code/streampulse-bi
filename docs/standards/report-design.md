@@ -30,7 +30,7 @@ The Content report contains no measure that reads a financial column, so it work
   | Row 2 | 456 | 240 | 2 or 3 visuals |
 
 - At most 12 data visuals per page (slicers, text boxes, and buttons not counted) and 8 fields per visual **(Inspector)**; aim for 4 to 6, so that each visual is wide enough to read. When a page needs more, split it by question, as Subscriptions and Churn was.
-- Tab order follows the reading order: top to bottom, left to right. Every visual has one **(Inspector)**.
+- Tab order follows the reading order: top to bottom, left to right **(tested)**. Every visual has one **(Inspector)**. Power BI Desktop tabs from the highest `tabOrder` number down, so in the JSON the first visual has the highest number.
 
 ## Colours
 

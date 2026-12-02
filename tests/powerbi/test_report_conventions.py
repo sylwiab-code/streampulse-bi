@@ -340,6 +340,33 @@ def test_period_slicers_default_to_the_last_complete_month():
     assert len(found) == 5  # every page with a period slicer
 
 
+def reading_order(positions: dict[str, dict]) -> list[str]:
+    """Rows from the top (a row takes every visual within 40 px of its top one), left to right."""
+    rest = sorted(positions, key=lambda n: (positions[n]["y"], positions[n]["x"]))
+    order: list[str] = []
+    while rest:
+        top = positions[rest[0]]["y"]
+        row = [n for n in rest if positions[n]["y"] - top <= 40]
+        order += sorted(row, key=lambda n: positions[n]["x"])
+        rest = [n for n in rest if n not in row]
+    return order
+
+
+def test_tab_order_follows_the_reading_order():
+    # Power BI Desktop tabs from the highest tabOrder down (checked in its Selection pane),
+    # so the first visual in reading order has the highest number.
+    wrong = []
+    for report in REPORTS:
+        for page in pages(report):
+            positions = {
+                v.folder: v.data["position"] for v in visuals(report) if v.page == page.parent.name
+            }
+            tabbing = sorted(positions, key=lambda n: -positions[n]["tabOrder"])
+            if tabbing != reading_order(positions):
+                wrong.append(f"{report}/{page.parent.name}: {tabbing}")
+    assert wrong == []
+
+
 # ---------------------------------------------------------------- theme
 
 

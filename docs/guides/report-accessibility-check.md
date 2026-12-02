@@ -27,7 +27,7 @@ What the tools cannot tell you: whether the tab order follows the reading order,
 
 **View** > **Selection** pane > **Tab order**. On every page the order should follow the reading order, top to bottom and left to right: page title, slicers, card row, then each row of visuals from left to right. Decorative shapes and images are removed from the tab order (select their number).
 
-Moving a visual on the canvas does not change its tab order, so recheck pages whose layout changed.
+Moving a visual on the canvas does not change its tab order, so recheck pages whose layout changed. When you edit PBIR by hand: Desktop tabs from the highest `position.tabOrder` value down, so the first visual in reading order gets the highest number.
 
 ## 2. Keyboard
 
