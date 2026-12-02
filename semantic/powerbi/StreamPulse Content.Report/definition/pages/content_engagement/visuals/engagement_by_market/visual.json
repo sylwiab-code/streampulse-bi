@@ -1,0 +1,134 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "engagement_by_market",
+  "position": {
+    "x": 647.349945828819,
+    "y": 199.69664138678223,
+    "z": 7000,
+    "height": 240,
+    "width": 296,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Market"
+                    }
+                  },
+                  "Property": "Market"
+                }
+              },
+              "queryRef": "Market.Market",
+              "nativeQueryRef": "Market",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Viewers"
+                }
+              },
+              "queryRef": "Viewing Sessions.Viewers",
+              "nativeQueryRef": "Viewers"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Watch Hours per Subscriber"
+                }
+              },
+              "queryRef": "Viewing Sessions.Watch Hours per Subscriber",
+              "nativeQueryRef": "Watch Hours per Subscriber"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Viewing Sessions"
+                  }
+                },
+                "Property": "Watch Hours per Subscriber"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Watch hours per subscriber by market'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bars of watch hours per subscriber by market for the selected period.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

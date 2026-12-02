@@ -234,7 +234,7 @@ Each phase ends with a merged PR (or a series of PRs), updated docs, and green C
 
 ### Phase 6 — Reports and Dashboards (PBIR)
 
-- Pages: Executive Overview, Subscriptions and Churn, Cohorts and Retention, Content Engagement, Market Deep Dive.
+- Pages: Executive Overview, Subscriptions and Churn, Cohorts and Retention, Content Engagement, Market Deep Dive. (Subscriptions and Churn became two pages, Subscriptions and Trials and Churn and Payments; see ADR-012.)
 - Theme JSON and `docs/standards/report-design.md` (layout grid, colors, number formats, accessibility).
 - Drillthrough, tooltips, bookmarks only where they add value.
 - PBI Inspector rules for report standards.
@@ -248,7 +248,7 @@ Each phase ends with a merged PR (or a series of PRs), updated docs, and green C
   - `ci-python`: pytest (linting runs only in `ci-lint`, via pre-commit).
   - `ci-dbt`: slim CI (`state:modified+`, defer to prod manifest), PR-specific schema, cleanup on close.
   - `ci-liquibase`: validate and `updateSQL` preview posted as a PR comment.
-  - `ci-semantic`: Tabular Editor 2 BPA on TMDL, PBI Inspector on reports.
+  - `ci-semantic`: Fab Inspector (formerly PBI Inspector) on reports (added in Phase 6, ADR-012); Tabular Editor 2 BPA on TMDL.
 - CD workflow on merge: Liquibase update → dbt build → fabric-cicd deploy to Dev → Test → Prod, with environment approvals; parameter files per environment.
 - Post-deploy tests: pytest DAX reconciliation (semantic model totals vs Snowflake via executeQueries API), smoke tests on refresh.
 - PowerShell: workspace provisioning and access management (roles assigned from a config file, idempotent).
@@ -345,3 +345,4 @@ Each phase ends with a merged PR (or a series of PRs), updated docs, and green C
 | 009 | Synthetic data generator design (Phase 1; accepted) |
 | 010 | Orchestration with Airflow (Phase 4; accepted) |
 | 011 | Power BI semantic model design (Phase 5; accepted) |
+| 012 | Power BI reports (Phase 6; accepted) |

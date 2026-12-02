@@ -1,0 +1,304 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "acquisition_by_channel",
+  "position": {
+    "x": 23.297941495124594,
+    "y": 455.97399783315274,
+    "z": 9000,
+    "height": 239.63596966413866,
+    "width": 520.87540628385693,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Channel"
+                    }
+                  },
+                  "Property": "Acquisition Channel"
+                }
+              },
+              "queryRef": "Channel.Acquisition Channel",
+              "nativeQueryRef": "Acquisition Channel"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Acquisition Cost"
+                    }
+                  },
+                  "Property": "Marketing Spend (EUR)"
+                }
+              },
+              "queryRef": "Acquisition Cost.Marketing Spend (EUR)",
+              "nativeQueryRef": "Marketing Spend (EUR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Acquisition Cost"
+                    }
+                  },
+                  "Property": "New Paying Customers"
+                }
+              },
+              "queryRef": "Acquisition Cost.New Paying Customers",
+              "nativeQueryRef": "New Paying Customers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Acquisition Cost"
+                    }
+                  },
+                  "Property": "CAC (EUR)"
+                }
+              },
+              "queryRef": "Acquisition Cost.CAC (EUR)",
+              "nativeQueryRef": "CAC (EUR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Acquisition Cost"
+                    }
+                  },
+                  "Property": "LTV (EUR)"
+                }
+              },
+              "queryRef": "Acquisition Cost.LTV (EUR)",
+              "nativeQueryRef": "LTV (EUR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Acquisition Cost"
+                    }
+                  },
+                  "Property": "LTV to CAC"
+                }
+              },
+              "queryRef": "Acquisition Cost.LTV to CAC",
+              "nativeQueryRef": "LTV to CAC"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Acquisition Cost"
+                  }
+                },
+                "Property": "Marketing Spend (EUR)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "94.74756381963434D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Acquisition Cost.Marketing Spend (EUR)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92.73205712077599D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Acquisition Cost.New Paying Customers"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.39653579552973D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Channel.Acquisition Channel"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64.6717227471248D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Acquisition Cost.LTV (EUR)"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Acquisition cost by paid channel'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table of marketing spend, new paying customers, CAC, LTV, and LTV to CAC by paid acquisition channel for the selected period. LTV is the market''s value and does not change by channel.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "market_deep_dive_acquisition_paid",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Channel"
+              }
+            },
+            "Property": "Is Paid Channel"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "Channel",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "c"
+                          }
+                        },
+                        "Property": "Is Paid Channel"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

@@ -41,4 +41,6 @@ Use this list when reviewing a pull request, in addition to the checklist in the
 - BPA is clean, or the exception is documented in the standard.
 - RLS changes were tested with "View as" for a mapped user, an unmapped user, and a user with several markets, against Snowflake numbers.
 - The Snowflake host in `expressions.tmdl` is the placeholder.
+- Report changes follow [report-design.md](report-design.md): saved once by Power BI Desktop, Fab Inspector clean, every new visual answers a question in [business-questions.md](../guides/business-questions.md).
+- The accessibility walkthrough ([report-accessibility-check.md](../guides/report-accessibility-check.md)) was done for changed report pages.
 - Screenshots are attached for report changes.

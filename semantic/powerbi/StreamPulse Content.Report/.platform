@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "StreamPulse Content"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "66245360-cac0-4a66-b019-abc2d3a221fa"
+  }
+}

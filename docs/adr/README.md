@@ -23,5 +23,6 @@ The format is based on [MADR](https://adr.github.io/madr/).
 | [009](009-synthetic-data-generator-design.md) | Synthetic data generator design | Accepted | 2026-11-13 |
 | [010](010-orchestration-with-airflow.md) | Orchestration with Airflow 3 on the Astro Runtime | Accepted | 2026-11-16 |
 | [011](011-power-bi-semantic-model.md) | Power BI semantic model in TMDL, Import from Snowflake with a key-pair service user, dynamic RLS per market | Accepted | 2026-11-18 |
+| [012](012-power-bi-reports.md) | Two PBIR reports by audience, written as text and saved by Power BI Desktop, checked by Fab Inspector in CI | Accepted | 2026-12-02 |
 
 Planned ADRs and the phases that produce them are listed in [`PLAN.md`](../../PLAN.md), section 10.
