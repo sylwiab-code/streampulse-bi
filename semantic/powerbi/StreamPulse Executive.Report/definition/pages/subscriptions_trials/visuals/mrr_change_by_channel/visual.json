@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "mrr_change_by_channel",
   "position": {
-    "x": 440,
-    "y": 456,
+    "x": 660.6630552546045,
+    "y": 199.69664138678223,
     "z": 8000,
-    "height": 240,
-    "width": 400,
+    "height": 239.63596966413866,
+    "width": 594.09750812567711,
     "tabOrder": 8000
   },
   "visual": {
@@ -69,6 +69,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'RightCenter'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

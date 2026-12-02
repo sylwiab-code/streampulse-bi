@@ -5,6 +5,25 @@
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "market_deep_dive_drillthrough",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Market"
+              }
+            },
+            "Property": "Market"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
   "pageBinding": {
     "name": "market_deep_dive_binding",
     "type": "Drillthrough",
@@ -26,25 +45,6 @@
     ]
   },
   "type": "Drillthrough",
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "market_deep_dive_drillthrough",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Market"
-              }
-            },
-            "Property": "Market"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      }
-    ]
-  },
   "visualInteractions": [
     {
       "source": "period_slicer",
@@ -59,16 +59,6 @@
     {
       "source": "period_slicer",
       "target": "arpu_trend",
-      "type": "NoFilter"
-    },
-    {
-      "source": "period_slicer",
-      "target": "fx_effect",
-      "type": "NoFilter"
-    },
-    {
-      "source": "period_slicer",
-      "target": "de_mrr_net_of_vat",
       "type": "NoFilter"
     }
   ]

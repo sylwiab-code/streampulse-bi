@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "mrr_local_trend",
   "position": {
     "x": 24,
@@ -42,11 +42,11 @@
                       "Entity": "Subscribers Daily"
                     }
                   },
-                  "Property": "MRR (Local Currency)"
+                  "Property": "MRR (EUR)"
                 }
               },
-              "queryRef": "Subscribers Daily.MRR (Local Currency)",
-              "nativeQueryRef": "MRR (Local Currency)"
+              "queryRef": "Subscribers Daily.MRR (EUR)",
+              "nativeQueryRef": "MRR (EUR)"
             }
           ]
         }
@@ -84,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'MRR in local currency'"
+                  "Value": "'MRR (EUR)'"
                 }
               }
             }

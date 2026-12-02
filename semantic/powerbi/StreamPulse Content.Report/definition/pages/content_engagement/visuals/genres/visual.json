@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "genres",
   "position": {
-    "x": 648,
-    "y": 200,
+    "x": 647.349945828819,
+    "y": 455.97399783315274,
     "z": 6000,
-    "height": 240,
-    "width": 296,
+    "height": 239.63596966413866,
+    "width": 389.40845070422534,
     "tabOrder": 6000
   },
   "visual": {
@@ -93,6 +93,37 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "119.91961313494069D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Viewing Sessions.Watch Hours per Subscriber"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -121,6 +152,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Table of watch hours, watch hours per subscriber, and viewers by genre for the selected period.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
                 }
               }
             }

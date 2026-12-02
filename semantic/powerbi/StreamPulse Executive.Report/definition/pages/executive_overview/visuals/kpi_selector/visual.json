@@ -57,6 +57,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "strictSingleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -94,7 +101,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''Viewing Sessions''[Watch Hours]'"
+                                "Value": "'''Subscribers Daily''[Active Subscribers]'"
                               }
                             }
                           ]
@@ -122,7 +129,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''Viewing Sessions''[Watch Hours]'"
+                                      "Value": "'''Subscribers Daily''[Active Subscribers]'"
                                     }
                                   }
                                 ]
@@ -146,7 +153,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Watch Hours"
+                            "0": "Active Subscribers"
                           }
                         ]
                       }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "trial_conversion_by_channel",
   "position": {
-    "x": 648,
-    "y": 200,
+    "x": 21.633802816901408,
+    "y": 455.97399783315274,
     "z": 6000,
-    "height": 240,
-    "width": 608,
+    "height": 239.63596966413866,
+    "width": 389.40845070422534,
     "tabOrder": 6000
   },
   "visual": {

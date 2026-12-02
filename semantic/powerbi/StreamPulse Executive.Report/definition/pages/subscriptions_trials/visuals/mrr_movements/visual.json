@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "mrr_movements",
   "position": {
-    "x": 24,
-    "y": 456,
+    "x": 857.03141928494063,
+    "y": 455.97399783315274,
     "z": 7000,
     "height": 240,
     "width": 400,

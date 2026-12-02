@@ -39,14 +39,31 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
+                      "Entity": "Market"
+                    }
+                  },
+                  "Property": "Market"
+                }
+              },
+              "queryRef": "Market.Market",
+              "nativeQueryRef": "Market",
+              "displayName": "Market"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
                       "Entity": "Dimension Selector"
                     }
                   },
                   "Property": "Dimension"
                 }
               },
-              "queryRef": "Dimension Selector.Dimension",
-              "nativeQueryRef": "Dimension"
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -57,15 +74,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Viewing Sessions"
+                      "Entity": "Subscribers Daily"
                     }
                   },
-                  "Property": "Watch Hours"
+                  "Property": "Active Subscribers"
                 }
               },
-              "queryRef": "Viewing Sessions.Watch Hours",
-              "nativeQueryRef": "Watch Hours",
-              "displayName": "Watch Hours"
+              "queryRef": "Subscribers Daily.Active Subscribers",
+              "nativeQueryRef": "Active Subscribers",
+              "displayName": "Active Subscribers"
             }
           ],
           "fieldParameters": [
@@ -85,6 +102,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Date"
+                  }
+                },
+                "Property": "Month"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "visualContainerObjects": {

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "acquisition_by_channel",
   "position": {
-    "x": 440,
-    "y": 456,
+    "x": 23.297941495124594,
+    "y": 455.97399783315274,
     "z": 9000,
-    "height": 240,
-    "width": 400,
+    "height": 239.63596966413866,
+    "width": 520.87540628385693,
     "tabOrder": 9000
   },
   "visual": {
@@ -121,6 +121,79 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "94.74756381963434D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Acquisition Cost.Marketing Spend (EUR)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92.73205712077599D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Acquisition Cost.New Paying Customers"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.39653579552973D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Channel.Acquisition Channel"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64.6717227471248D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Acquisition Cost.LTV (EUR)"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -149,6 +222,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Table of marketing spend, new paying customers, CAC, LTV, and LTV to CAC by paid acquisition channel for the selected period. LTV is the market''s value and does not change by channel.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
                 }
               }
             }

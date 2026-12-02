@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "plan_mix",
   "position": {
-    "x": 856,
-    "y": 456,
+    "x": 434.0368364030337,
+    "y": 455.97399783315274,
     "z": 9000,
     "height": 240,
     "width": 400,
@@ -32,24 +32,6 @@
             }
           ]
         },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Subscribers Daily"
-                    }
-                  },
-                  "Property": "Active Subscribers"
-                }
-              },
-              "queryRef": "Subscribers Daily.Active Subscribers",
-              "nativeQueryRef": "Active Subscribers"
-            }
-          ]
-        },
         "Series": {
           "projections": [
             {
@@ -65,6 +47,24 @@
               },
               "queryRef": "Plan.Billing Period",
               "nativeQueryRef": "Billing Period"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscribers Daily"
+                    }
+                  },
+                  "Property": "Active Subscribers"
+                }
+              },
+              "queryRef": "Subscribers Daily.Active Subscribers",
+              "nativeQueryRef": "Active Subscribers"
             }
           ]
         }
