@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "kpi_cards",
+  "position": {
+    "x": 24,
+    "y": 96,
+    "z": 4000,
+    "height": 88,
+    "width": 1232,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Watch Hours"
+                }
+              },
+              "queryRef": "Viewing Sessions.Watch Hours",
+              "nativeQueryRef": "Watch Hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Sessions"
+                }
+              },
+              "queryRef": "Viewing Sessions.Sessions",
+              "nativeQueryRef": "Sessions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Viewers"
+                }
+              },
+              "queryRef": "Viewing Sessions.Viewers",
+              "nativeQueryRef": "Viewers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Watch Hours per Subscriber"
+                }
+              },
+              "queryRef": "Viewing Sessions.Watch Hours per Subscriber",
+              "nativeQueryRef": "Watch Hours per Subscriber"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Average Completion Rate"
+                }
+              },
+              "queryRef": "Viewing Sessions.Average Completion Rate",
+              "nativeQueryRef": "Average Completion Rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cards'"
+                }
+              }
+            },
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
+                }
+              }
+            },
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'aboveValue'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Engagement KPIs for the selected period: watch hours, sessions, viewers, watch hours per subscriber, and average completion rate.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

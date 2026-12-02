@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "mrr_change_by_channel",
+  "position": {
+    "x": 336,
+    "y": 456,
+    "z": 10000,
+    "height": 240,
+    "width": 296,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Channel"
+                    }
+                  },
+                  "Property": "Acquisition Channel"
+                }
+              },
+              "queryRef": "Channel.Acquisition Channel",
+              "nativeQueryRef": "Acquisition Channel",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MRR Movements"
+                    }
+                  },
+                  "Property": "MRR Change (EUR)"
+                }
+              },
+              "queryRef": "MRR Movements.MRR Change (EUR)",
+              "nativeQueryRef": "MRR Change (EUR)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MRR Movements"
+                    }
+                  },
+                  "Property": "Movement Type"
+                }
+              },
+              "queryRef": "MRR Movements.Movement Type",
+              "nativeQueryRef": "Movement Type"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'MRR change by acquisition channel'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stacked bars of the MRR change in EUR by acquisition channel, split by movement type.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

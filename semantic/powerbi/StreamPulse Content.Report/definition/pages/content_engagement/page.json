@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "content_engagement",
+  "displayName": "Content Engagement",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "period_slicer",
+      "target": "watch_hours_vs_last_year",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "genres",
+  "position": {
+    "x": 648,
+    "y": 200,
+    "z": 6000,
+    "height": 240,
+    "width": 296,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Content"
+                    }
+                  },
+                  "Property": "Genre"
+                }
+              },
+              "queryRef": "Content.Genre",
+              "nativeQueryRef": "Genre"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Watch Hours"
+                }
+              },
+              "queryRef": "Viewing Sessions.Watch Hours",
+              "nativeQueryRef": "Watch Hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Watch Hours per Subscriber"
+                }
+              },
+              "queryRef": "Viewing Sessions.Watch Hours per Subscriber",
+              "nativeQueryRef": "Watch Hours per Subscriber"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Viewing Sessions"
+                    }
+                  },
+                  "Property": "Viewers"
+                }
+              },
+              "queryRef": "Viewing Sessions.Viewers",
+              "nativeQueryRef": "Viewers"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Viewing Sessions"
+                  }
+                },
+                "Property": "Watch Hours"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Genres'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table of watch hours, watch hours per subscriber, and viewers by genre for the selected period.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

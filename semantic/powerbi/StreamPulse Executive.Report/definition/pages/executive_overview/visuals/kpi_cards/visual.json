@@ -1,0 +1,208 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "kpi_cards",
+  "position": {
+    "x": 24,
+    "y": 96,
+    "z": 4000,
+    "height": 88,
+    "width": 1232,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscribers Daily"
+                    }
+                  },
+                  "Property": "Active Subscribers"
+                }
+              },
+              "queryRef": "Subscribers Daily.Active Subscribers",
+              "nativeQueryRef": "Active Subscribers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscribers Daily"
+                    }
+                  },
+                  "Property": "Trialists"
+                }
+              },
+              "queryRef": "Subscribers Daily.Trialists",
+              "nativeQueryRef": "Trialists"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscribers Daily"
+                    }
+                  },
+                  "Property": "MRR (EUR)"
+                }
+              },
+              "queryRef": "Subscribers Daily.MRR (EUR)",
+              "nativeQueryRef": "MRR (EUR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscribers Daily"
+                    }
+                  },
+                  "Property": "ARR (EUR)"
+                }
+              },
+              "queryRef": "Subscribers Daily.ARR (EUR)",
+              "nativeQueryRef": "ARR (EUR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscribers Daily"
+                    }
+                  },
+                  "Property": "ARPU (EUR)"
+                }
+              },
+              "queryRef": "Subscribers Daily.ARPU (EUR)",
+              "nativeQueryRef": "ARPU (EUR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Churn"
+                    }
+                  },
+                  "Property": "Monthly Churn Rate"
+                }
+              },
+              "queryRef": "Churn.Monthly Churn Rate",
+              "nativeQueryRef": "Monthly Churn Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trial Conversion"
+                    }
+                  },
+                  "Property": "Trial Conversion Rate"
+                }
+              },
+              "queryRef": "Trial Conversion.Trial Conversion Rate",
+              "nativeQueryRef": "Trial Conversion Rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cards'"
+                }
+              }
+            },
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "7L"
+                }
+              }
+            },
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'aboveValue'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Headline KPIs for the selected period: active subscribers, trialists, MRR, ARR, ARPU, monthly churn rate, and trial conversion rate.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
