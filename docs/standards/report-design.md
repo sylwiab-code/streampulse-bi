@@ -85,7 +85,7 @@ Power BI has no built-in accessibility checker. Before a report change is merged
 
 ## Mobile
 
-Executive Overview has a phone layout: the title, the period slicer, the card row, the MRR trend, and the market scorecard, stacked. Other pages open in their desktop layout on phones. The phone layout is built in Desktop (**View** > **Mobile layout**): its files are written by Desktop and `mobileState.json` does not support external editing.
+There is no phone layout (ADR-012): every page opens in its desktop layout on phones and tablets. A phone layout added later has to be built in Desktop (**View** > **Mobile layout**), because `mobileState.json` does not support external editing.
 
 ## Authoring Workflow
 
