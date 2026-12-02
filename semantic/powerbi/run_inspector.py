@@ -104,6 +104,9 @@ def main() -> int:
     rules = json.loads(RULES.read_text(encoding="utf-8"))
     reports = report_folders(HERE)
     with tempfile.TemporaryDirectory() as tmp:
+        # The image runs as a non-root user; on Linux it can write the results only to a folder
+        # that others may write to (Docker Desktop on Windows does not check this).
+        os.chmod(tmp, 0o777)
         run = subprocess.run(docker_command(HERE, Path(tmp)), capture_output=True, text=True)
         outputs = sorted(Path(tmp).glob("TestRun_*.json"))
         if not outputs:
