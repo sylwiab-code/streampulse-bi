@@ -7,8 +7,9 @@
   "width": 320,
   "pageBinding": {
     "name": "mrr_month_tooltip_binding",
-    "type": "Tooltip"
+    "type": "Tooltip",
+    "parameters": []
   },
-  "type": "Tooltip",
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
 }

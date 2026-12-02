@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "mrr_change_by_channel",
   "position": {
-    "x": 336,
-    "y": 456,
+    "x": 389.40845070422534,
+    "y": 455.97399783315274,
     "z": 10000,
-    "height": 240,
-    "width": 296,
+    "height": 239.63596966413866,
+    "width": 242.96424702058502,
     "tabOrder": 10000
   },
   "visual": {
@@ -32,24 +32,6 @@
             }
           ]
         },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "MRR Movements"
-                    }
-                  },
-                  "Property": "MRR Change (EUR)"
-                }
-              },
-              "queryRef": "MRR Movements.MRR Change (EUR)",
-              "nativeQueryRef": "MRR Change (EUR)"
-            }
-          ]
-        },
         "Series": {
           "projections": [
             {
@@ -65,6 +47,24 @@
               },
               "queryRef": "MRR Movements.Movement Type",
               "nativeQueryRef": "Movement Type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MRR Movements"
+                    }
+                  },
+                  "Property": "MRR Change (EUR)"
+                }
+              },
+              "queryRef": "MRR Movements.MRR Change (EUR)",
+              "nativeQueryRef": "MRR Change (EUR)"
             }
           ]
         }

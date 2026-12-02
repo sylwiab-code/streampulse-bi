@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "failed_by_reason",
   "position": {
-    "x": 648,
-    "y": 456,
+    "x": 647.349945828819,
+    "y": 455.97399783315274,
     "z": 11000,
-    "height": 240,
-    "width": 192,
+    "height": 239.63596966413866,
+    "width": 208.01733477789816,
     "tabOrder": 11000
   },
   "visual": {
@@ -69,6 +69,28 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

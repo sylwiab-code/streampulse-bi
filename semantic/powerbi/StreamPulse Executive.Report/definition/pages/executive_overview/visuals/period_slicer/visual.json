@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "period_slicer",
   "position": {
-    "x": 648,
-    "y": 24,
+    "x": 647.349945828819,
+    "y": 0,
     "z": 2000,
-    "height": 56,
-    "width": 296,
+    "height": 79.87865655471289,
+    "width": 296.216684723727,
     "tabOrder": 2000
   },
   "visual": {

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "kpi_selector",
   "position": {
     "x": 648,
@@ -86,7 +86,7 @@
                                   "Source": "k"
                                 }
                               },
-                              "Property": "KPI"
+                              "Property": "KPI Fields"
                             }
                           }
                         ],
@@ -94,10 +94,60 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Active Subscribers'"
+                                "Value": "'''Viewing Sessions''[Watch Hours]'"
                               }
                             }
                           ]
+                        ]
+                      }
+                    },
+                    "Annotations": {
+                      "filterExpressionMetadata": {
+                        "expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "KPI Selector"
+                                }
+                              },
+                              "Property": "KPI"
+                            }
+                          }
+                        ],
+                        "decomposedIdentities": {
+                          "values": [
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'''Viewing Sessions''[Watch Hours]'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          ],
+                          "columns": [
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "KPI Selector"
+                                    }
+                                  },
+                                  "Property": "KPI Fields"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "valueMap": [
+                          {
+                            "0": "Watch Hours"
+                          }
                         ]
                       }
                     }

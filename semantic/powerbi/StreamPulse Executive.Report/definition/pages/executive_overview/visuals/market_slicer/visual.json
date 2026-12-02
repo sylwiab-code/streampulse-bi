@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "market_slicer",
   "position": {
-    "x": 960,
-    "y": 24,
+    "x": 960.20801733477788,
+    "y": 0,
     "z": 3000,
-    "height": 56,
-    "width": 296,
+    "height": 79.87865655471289,
+    "width": 296.216684723727,
     "tabOrder": 3000
   },
   "visual": {

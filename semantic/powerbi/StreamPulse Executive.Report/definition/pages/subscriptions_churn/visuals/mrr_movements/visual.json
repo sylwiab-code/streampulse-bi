@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "mrr_movements",
   "position": {
-    "x": 24,
-    "y": 456,
+    "x": 23.297941495124594,
+    "y": 455.97399783315274,
     "z": 9000,
-    "height": 240,
-    "width": 296,
+    "height": 239.63596966413866,
+    "width": 346.14084507042253,
     "tabOrder": 9000
   },
   "visual": {
@@ -84,6 +84,51 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "98.02852861817497D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MRR Movements.MRR Change (EUR)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "115.41928633260105D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "MRR Movements.MRR Movement Customers"
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -112,6 +157,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Matrix of the MRR change in EUR and the number of customers by movement type.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
                 }
               }
             }
