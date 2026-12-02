@@ -1,0 +1,356 @@
+{
+  "rules": [
+    {
+      "id": "REDUCE_VISUALS_ON_PAGE",
+      "name": "At most 12 data visuals on a page",
+      "description": "Returns false when a page has more than 12 visible visuals other than slicers, text boxes, shapes, and buttons. Adapted from the Fab Inspector base rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        {
+          "<=": [
+            {
+              "count": [
+                {
+                  "filter": [
+                    { "part": "Visuals" },
+                    {
+                      "and": [
+                        { "!": [{ "var": "isHidden" }] },
+                        { "!": [{ "in": [{ "var": "visual.visualType" }, ["shape", "slicer", "actionButton", "textbox"]] }] }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            12
+          ]
+        },
+        {},
+        true
+      ]
+    },
+    {
+      "id": "REDUCE_OBJECTS_WITHIN_VISUALS",
+      "name": "At most 8 fields in a visual",
+      "description": "Returns the visuals with more than 8 fields. The KPI card rows hold up to 7 measures. Adapted from the Fab Inspector base rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        { "map": [{ "filter": [{ "part": "Visuals" }, { ">": [{ "count": [{ "path": "$..projections[*]" }] }, 8] }] }, { "var": "name" }] },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "REDUCE_TOPN_FILTERS",
+      "name": "At most 4 visuals with a Top N filter on a page",
+      "description": "Returns false when more than 4 visuals on a page use a Top N filter. Adapted from the Fab Inspector base rules (MIT).",
+      "logType": "warning",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        { "<=": [{ "count": [{ "filter": [{ "part": "Visuals" }, { "some": [{ "var": "filterConfig.filters" }, { "==": [{ "var": "type" }, "TopN"] }] }] }] }, 4] },
+        {},
+        true
+      ]
+    },
+    {
+      "id": "REDUCE_ADVANCED_FILTERS",
+      "name": "At most 4 visuals with an advanced filter on a page",
+      "description": "Returns false when more than 4 visuals on a page use an advanced filter. Adapted from the Fab Inspector base rules (MIT).",
+      "logType": "warning",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        { "<=": [{ "count": [{ "filter": [{ "part": "Visuals" }, { "some": [{ "var": "filterConfig.filters" }, { "==": [{ "var": "type" }, "Advanced"] }] }] }] }, 4] },
+        {},
+        true
+      ]
+    },
+    {
+      "id": "REDUCE_PAGES",
+      "name": "At most 10 pages in a report",
+      "description": "Returns false when a report has more than 10 pages, hidden pages included. Adapted from the Fab Inspector base rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "test": [{ "<=": [{ "count": [{ "part": "Pages" }] }, 10] }, {}, true]
+    },
+    {
+      "id": "AVOID_SHOW_ITEMS_WITH_NO_DATA",
+      "name": "No 'Show items with no data' on categories",
+      "description": "Returns the visuals that show items with no data, which slows queries and pads charts. Adapted from the Fab Inspector base rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        { "map": [{ "filter": [{ "part": "Visuals" }, { "==": [{ "var": "visual.query.queryState.Category.showAll" }, true] }] }, { "var": "name" }] },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "HIDE_TOOLTIP_DRILLTHROUGH_PAGES",
+      "name": "Tooltip and drillthrough pages are hidden",
+      "description": "Returns the visible tooltip and drillthrough pages. Market Deep Dive is a normal page that is also a drillthrough target, so it stays visible. Adapted from the Fab Inspector base rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                { "part": "Pages" },
+                {
+                  "and": [
+                    { "in": [{ "var": "pageBinding.type" }, ["Tooltip", "Drillthrough"]] },
+                    { "!=": [{ "var": "visibility" }, "HiddenInViewMode"] },
+                    { "!": [{ "in": [{ "var": "name" }, ["market_deep_dive"]] }] }
+                  ]
+                }
+              ]
+            },
+            { "var": "displayName" }
+          ]
+        },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "ENSURE_THEME_COLOURS",
+      "name": "Visuals take their colours from the theme",
+      "description": "Returns the visuals that contain a hex colour. The only exception is a gradient between the theme's minimum and maximum colours (#cde2fb and #5598e7), which Desktop writes as literals. Adapted from the Fab Inspector base rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                { "part": "Visuals" },
+                { "strcontains": [{ "tostring": [{ "var": "" }] }, "#(?!(?i:cde2fb|5598e7))([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})"] }
+              ]
+            },
+            { "var": "name" }
+          ]
+        },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "PAGE_SIZE_1280_BY_720",
+      "name": "Visible pages are 1280 x 720 and fit to the page",
+      "description": "Returns the visible pages with another size or display option (docs/standards/report-design.md).",
+      "logType": "error",
+      "itemType": "Report",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                { "part": "Pages" },
+                {
+                  "and": [
+                    { "!=": [{ "var": "visibility" }, "HiddenInViewMode"] },
+                    {
+                      "or": [
+                        { "!=": [{ "var": "width" }, 1280] },
+                        { "!=": [{ "var": "height" }, 720] },
+                        { "!=": [{ "var": "displayOption" }, "FitToPage"] }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            { "var": "displayName" }
+          ]
+        },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "ENSURE_ALTTEXT",
+      "name": "Visuals have alt text",
+      "description": "Returns the visuals without alt text. Text boxes and shapes are read as they are. Adapted from the Fab Inspector base rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                { "part": "Visuals" },
+                {
+                  "and": [
+                    { "!": [{ "in": [{ "var": "visual.visualType" }, ["shape", "textbox"]] }] },
+                    {
+                      "none": [
+                        { "var": "visual.visualContainerObjects.general" },
+                        {
+                          "or": [
+                            { "!!": [{ "var": "properties.altText.expr.Aggregation" }] },
+                            {
+                              "and": [
+                                { "!!": [{ "var": "properties.altText.expr.Literal.Value" }] },
+                                { "!=": [{ "var": "properties.altText.expr.Literal.Value" }, "''"] }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            { "var": "name" }
+          ]
+        },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "VISUALS_HAVE_TITLES",
+      "name": "Charts and tables have a title",
+      "description": "Returns the charts and tables without a title text. Card rows, slicers, text boxes, shapes, and buttons carry their own labels.",
+      "logType": "error",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                { "part": "Visuals" },
+                {
+                  "and": [
+                    { "!": [{ "in": [{ "var": "visual.visualType" }, ["cardVisual", "slicer", "textbox", "shape", "actionButton"]] }] },
+                    {
+                      "none": [
+                        { "var": "visual.visualContainerObjects.title" },
+                        { "!!": [{ "var": "properties.text.expr.Literal.Value" }] }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            { "var": "name" }
+          ]
+        },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "VISUALS_HAVE_TAB_ORDER",
+      "name": "Visuals have a tab order",
+      "description": "Returns the visuals without a tab order, so that keyboard and screen-reader users reach every visual in reading order.",
+      "logType": "error",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        { "map": [{ "filter": [{ "part": "Visuals" }, { "==": [{ "var": "position.tabOrder" }, null] }] }, { "var": "name" }] },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "DISABLE_DROP_SHADOWS_ON_VISUALS",
+      "name": "No drop shadows on visuals",
+      "description": "Returns the visuals with a drop shadow. Adapted from the Fab Inspector example rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                { "part": "Visuals" },
+                { "some": [{ "var": "visual.visualContainerObjects.dropShadow" }, { "==": [{ "var": "properties.show.expr.Literal.Value" }, "true"] }] }
+              ]
+            },
+            { "var": "name" }
+          ]
+        },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "CHECK_FOR_VISUALS_OVERLAP",
+      "name": "Visuals do not overlap",
+      "description": "Returns the visuals that overlap, with a 5 px margin around each visual. Adapted from the Fab Inspector example rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "part": "Pages",
+      "test": [
+        {
+          "rectoverlap": [
+            {
+              "map": [
+                {
+                  "filter": [
+                    { "part": "Visuals" },
+                    {
+                      "and": [
+                        { "!!": [{ "var": "name" }] },
+                        { "!": [{ "in": [{ "var": "visual.visualType" }, ["card", "slicer", "actionButton"]] }] },
+                        { "!": [{ "var": "isHidden" }] }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "torecord": [
+                    "name", { "var": "name" },
+                    "x", { "var": "position.x" },
+                    "y", { "var": "position.y" },
+                    "width", { "var": "position.width" },
+                    "height", { "var": "position.height" }
+                  ]
+                }
+              ]
+            },
+            5
+          ]
+        },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "GIVE_VISIBLE_PAGES_MEANINGFUL_NAMES",
+      "name": "Visible pages have meaningful names",
+      "description": "Returns the visible pages that keep a default 'Page n' name. Adapted from the Fab Inspector example rules (MIT).",
+      "logType": "error",
+      "itemType": "Report",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                { "part": "Pages" },
+                { "and": [{ "strcontains": [{ "var": "displayName" }, "^Page [0-9]+$"] }, { "!=": [{ "var": "visibility" }, "HiddenInViewMode"] }] }
+              ]
+            },
+            { "var": "displayName" }
+          ]
+        },
+        {},
+        []
+      ]
+    }
+  ]
+}
