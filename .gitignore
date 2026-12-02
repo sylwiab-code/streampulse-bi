@@ -26,3 +26,6 @@ transform/dbt/.user.yml
 
 # Astro build context prepared by orchestration/airflow/run_astro.py
 orchestration/airflow/build/
+
+# Local report screenshots (attached to pull requests by hand, not versioned)
+screenshots/
