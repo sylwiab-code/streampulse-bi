@@ -367,6 +367,30 @@ def test_tab_order_follows_the_reading_order():
     assert wrong == []
 
 
+def test_drillthrough_pages_show_what_they_were_opened_for():
+    # A viewer who arrives by drillthrough sees which market or title the page is about.
+    checked, missing = 0, []
+    for report in REPORTS:
+        for page in pages(report):
+            binding = load(page).get("pageBinding", {})
+            if binding.get("type") != "Drillthrough":
+                continue
+            shown = {
+                (entity, prop)
+                for v in visuals(report)
+                if v.page == page.parent.name
+                for _, entity, prop in field_refs(v.data["visual"].get("query", {}))
+            }
+            for parameter in binding["parameters"]:
+                column = parameter["fieldExpr"]["Column"]
+                field = (column["Expression"]["SourceRef"]["Entity"], column["Property"])
+                checked += 1
+                if field not in shown:
+                    missing.append(f"{report}/{page.parent.name}: {field}")
+    assert missing == []
+    assert checked == 2  # Market Deep Dive, Title Detail
+
+
 # ---------------------------------------------------------------- theme
 
 
@@ -429,6 +453,76 @@ def test_visuals_use_no_colours_outside_the_theme():
         if colour.lower() not in allowed
     ]
     assert found == []
+
+
+DBT_MARTS = ROOT / "transform" / "dbt" / "models" / "marts" / "_marts__models.yml"
+GENERATOR_CONFIG = ROOT / "data_generator" / "src" / "streampulse_generator" / "config.py"
+LITERAL_VALUE = re.compile(r"\"Value\": \"'((?:[^']|'')*)'\"")
+
+
+def accepted_values(column: str) -> set[str]:
+    """The accepted_values test of a column in the dbt marts."""
+    text = DBT_MARTS.read_text(encoding="utf-8")
+    found = re.search(rf"- name: {column}\n(?:.*\n)*?\s+values: \[([^\]]*)\]", text)
+    return set(re.findall(r"'([^']+)'", found.group(1)))
+
+
+def series_values(visual: Visual, entity: str, prop: str) -> set[str]:
+    """Every value that a series column can show in the visual."""
+    if (entity, prop) == ("MRR Movements", "Movement Type"):
+        return accepted_values("movement_type")
+    if (entity, prop) == ("Plan", "Billing Period"):
+        return accepted_values("billing_period")
+    if (entity, prop) == ("Market", "Market"):
+        config = GENERATOR_CONFIG.read_text(encoding="utf-8")
+        markets = config.split("DEFAULT_MARKETS = (", 1)[1].split("\n)\n", 1)[0]
+        return set(re.findall(r'^        name="([^"]+)",$', markets, re.MULTILINE))
+    if (entity, prop) == ("Time Intelligence", "Time Calculation"):  # the items it filters to
+        filters = visual.data.get("filterConfig", {}).get("filters", [])
+        return {
+            value
+            for f in filters
+            if f["field"].get("Column", {}).get("Property") == prop
+            for value in LITERAL_VALUE.findall(json.dumps(f["filter"]))
+        }
+    raise AssertionError(f"{visual.page}/{visual.folder}: no list of values for {entity}[{prop}]")
+
+
+def test_series_colours_are_fixed_in_theme_order():
+    # Power BI gives series values their colours across the whole report, in the order a viewer
+    # meets them, and past the theme's six colours it falls back to its default palette. So a
+    # visual that splits by a column sets each value's colour as a theme colour reference
+    # (ThemeDataColor; ColorId 2 is the first data colour), in the theme's order.
+    data_colours = len(theme(CONTENT_REPORT)["dataColors"])
+    checked, wrong = [], []
+    for v in visuals():
+        series = v.data["visual"].get("query", {}).get("queryState", {}).get("Series", {})
+        if "fieldParameters" in series:  # follows a selector: accepted exception
+            continue
+        for projection in series.get("projections", []):
+            column = projection["field"]["Column"]
+            entity, prop = column["Expression"]["SourceRef"]["Entity"], column["Property"]
+            values, colours = [], []
+            for entry in v.data["visual"].get("objects", {}).get("dataPoint", []):
+                comparison = entry["selector"]["data"][0]["scopeId"]["Comparison"]
+                left = comparison["Left"]["Column"]
+                assert (left["Expression"]["SourceRef"]["Entity"], left["Property"]) == (
+                    entity,
+                    prop,
+                ), v.folder
+                values.append(comparison["Right"]["Literal"]["Value"].strip("'"))
+                fill = entry["properties"]["fill"]["solid"]["color"]["expr"]["ThemeDataColor"]
+                colours.append((fill["ColorId"], fill["Percent"]))
+            checked.append(v.folder)
+            in_order = [(2 + i, 0) for i in range(len(values))]
+            if (
+                sorted(values) != sorted(series_values(v, entity, prop))
+                or colours != in_order
+                or len(values) > data_colours
+            ):
+                wrong.append(f"{v.page}/{v.folder}: {list(zip(values, colours, strict=True))}")
+    assert wrong == []
+    assert len(checked) == 5
 
 
 # ---------------------------------------------------------------- business questions

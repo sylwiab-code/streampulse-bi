@@ -24,7 +24,7 @@ The Content report contains no measure that reads a financial column, so it work
 
   | Band | y | Height | Content |
   |---|---|---|---|
-  | Header | 0 | 80 | Page title text box (6 columns), period slicer and market slicer (3 columns each) |
+  | Header | 0 | 80 | Page title text box (6 columns), period slicer and market slicer (3 columns each); on Title Detail, a card with the selected title and the back button |
   | KPI row | 96 | 88 | One card visual with up to 7 values |
   | Row 1 | 200 | 240 | 2 or 3 visuals |
   | Row 2 | 456 | 240 | 2 or 3 visuals |
@@ -47,6 +47,7 @@ The theme is `StaticResources/RegisteredResources/StreamPulse.json`; both report
 - The category order is the colour-vision safety mechanism: it was chosen with a palette validator (worst adjacent ΔE 13.7 under simulated colour-vision deficiency, 15.1 in normal vision). Do not reorder or add colours without validating again.
 - Chart marks reach 3:1 against the white visual background (WCAG 2.1, 1.4.11) and text 4.5:1 against every background it sits on (1.4.3) **(tested)**.
 - Gains are blue and losses orange; never green against red.
+- Series colours are fixed. Power BI gives series values their colours across the whole report, in the order a viewer meets them, and from the seventh value on it falls back to its default palette, so a value's colour would depend on the pages opened before. A visual that splits by a column (legend) therefore sets each value's colour as a theme colour reference (`ThemeDataColor`, where `ColorId` 2 is the first data colour), in the category order above **(tested)**.
 - Colour is never the only signal: series have a legend, lines have markers (theme default), and important values have labels.
 - One value axis per chart: no secondary axis. Two measures of different scale go into two visuals.
 - Light canvas only; no drop shadows **(Inspector)**, no borders.
@@ -57,7 +58,7 @@ The theme is `StaticResources/RegisteredResources/StreamPulse.json`; both report
 - Page titles: a text box with the page name (16 pt bold) and one line on what the page covers (10 pt). Visual titles: sentence case, saying what is shown and the unit, for example "MRR (EUR), last 24 complete months". Every chart and table has a title **(Inspector)**; card rows, slicers, text boxes, and buttons carry their own labels.
 - Visible page names are meaningful **(Inspector)**; page and visual `name` values are lowercase snake case and equal their folder names **(tested)**. Names of pages, visuals, filters, and page bindings have at most 50 characters, and filter names are unique in a report: Desktop refuses to open a report otherwise, although the published schema does not say so **(tested)**. A visual-level filter is named after its visual, for example `mrr_trend_last_24_months`.
 - Number formats come from the measures ([semantic-model.md](semantic-model.md)); visuals do not override them.
-- Segoe UI: 12 pt Semibold titles, 20 pt Semibold card values, 10 pt labels (theme text classes).
+- Segoe UI: 12 pt Semibold titles, 20 pt Semibold card values, 10 pt labels (theme text classes). The Market Deep Dive card row uses 16 pt values: it has seven cards, and the local-currency value carries a currency code ("261 tys. PLN"), which does not fit at 20 pt.
 
 ## Period and Filters
 
@@ -69,7 +70,7 @@ The theme is `StaticResources/RegisteredResources/StreamPulse.json`; both report
 
 ## Navigation
 
-- Drillthrough: Market (from any market visual in the Executive report to Market Deep Dive) and Title (from the titles table to Title Detail). Title Detail does not keep the source page's filters and covers the last 24 complete months; it has a back button.
+- Drillthrough: Market (from any market visual in the Executive report to Market Deep Dive) and Title (from the titles table to Title Detail). Title Detail does not keep the source page's filters and covers the last 24 complete months; it has a back button. A drillthrough page shows the value it was opened for: the title in a header card on Title Detail, the market in the slicer on Market Deep Dive **(tested)**.
 - One report-page tooltip: MRR Month, on the MRR trend of Executive Overview.
 - Modern tooltips are on. No bookmarks: the KPI and dimension selectors (field parameters) and the `Time Intelligence` calculation group cover view switching.
 - Tooltip and drillthrough pages are hidden; Market Deep Dive is the exception, because it is also a normal page **(Inspector)**.
@@ -113,3 +114,4 @@ Notes:
 |---|---|---|
 | Market Deep Dive | Drillthrough pages are hidden | A normal page that is also the Market drillthrough target |
 | `cohorts_retention/retention_heatmap` | No hex colours in visuals | Desktop writes gradient colours as literals; they equal the theme's `minimum` and `maximum` |
+| `executive_overview/kpi_explorer` | Series colours are fixed | Its breakdown follows the Dimension selector (a field parameter), so Power BI assigns the colours. Markets get the same colours as elsewhere, because they are the first values met; with Acquisition Channel (seven values), the seventh line takes a colour from Power BI's default palette |
