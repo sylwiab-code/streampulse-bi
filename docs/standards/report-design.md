@@ -76,7 +76,7 @@ The theme is `StaticResources/RegisteredResources/StreamPulse.json`; both report
 
 ## Accessibility
 
-Power BI has no built-in accessibility checker. Before a report change is merged:
+Power BI has no built-in accessibility checker. Before a report change is merged (step by step: [report-accessibility-check.md](../guides/report-accessibility-check.md)):
 
 - Every visual except text boxes has alt text that says what it shows (at most 250 characters) **(Inspector)**.
 - Contrast, markers, and no colour-only meaning follow from the theme (see Colours).
