@@ -109,7 +109,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "market_deep_dive_arpu_trend_last_24_months",
+        "name": "arpu_trend_last_24_months",
         "field": {
           "Column": {
             "Expression": {

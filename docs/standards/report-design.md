@@ -55,7 +55,7 @@ The theme is `StaticResources/RegisteredResources/StreamPulse.json`; both report
 
 - Report text is English (ADR-012). Field and measure names come from the model, so viewers with a Polish browser see the `pl-PL` captions in the service; check them with `?language=pl-PL` in the report URL (Desktop does not show translations).
 - Page titles: a text box with the page name (16 pt bold) and one line on what the page covers (10 pt). Visual titles: sentence case, saying what is shown and the unit, for example "MRR (EUR), last 24 complete months". Every chart and table has a title **(Inspector)**; card rows, slicers, text boxes, and buttons carry their own labels.
-- Visible page names are meaningful **(Inspector)**; page and visual `name` values are lowercase snake case and equal their folder names **(tested)**.
+- Visible page names are meaningful **(Inspector)**; page and visual `name` values are lowercase snake case and equal their folder names **(tested)**. Names of pages, visuals, filters, and page bindings have at most 50 characters, and filter names are unique in a report: Desktop refuses to open a report otherwise, although the published schema does not say so **(tested)**. A visual-level filter is named after its visual, for example `mrr_trend_last_24_months`.
 - Number formats come from the measures ([semantic-model.md](semantic-model.md)); visuals do not override them.
 - Segoe UI: 12 pt Semibold titles, 20 pt Semibold card values, 10 pt labels (theme text classes).
 

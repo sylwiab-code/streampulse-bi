@@ -161,7 +161,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "executive_overview_kpi_explorer_last_24_months",
+        "name": "kpi_explorer_last_24_months",
         "field": {
           "Column": {
             "Expression": {

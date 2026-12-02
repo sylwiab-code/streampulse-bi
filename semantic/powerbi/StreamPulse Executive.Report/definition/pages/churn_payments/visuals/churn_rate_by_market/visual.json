@@ -127,7 +127,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "churn_payments_churn_rate_by_market_last_24_months",
+        "name": "churn_rate_by_market_last_24_months",
         "field": {
           "Column": {
             "Expression": {

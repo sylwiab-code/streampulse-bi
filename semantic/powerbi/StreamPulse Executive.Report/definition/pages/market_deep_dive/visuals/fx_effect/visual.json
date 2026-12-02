@@ -109,7 +109,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "market_deep_dive_fx_effect_last_24_months",
+        "name": "fx_effect_last_24_months",
         "field": {
           "Column": {
             "Expression": {

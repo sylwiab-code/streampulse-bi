@@ -137,7 +137,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "subscriptions_trials_trials_by_outcome_last_24_months",
+        "name": "trials_by_outcome_last_24_months",
         "field": {
           "Column": {
             "Expression": {

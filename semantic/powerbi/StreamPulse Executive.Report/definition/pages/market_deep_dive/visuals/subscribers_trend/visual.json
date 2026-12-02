@@ -109,7 +109,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "market_deep_dive_subscribers_trend_last_24_months",
+        "name": "subscribers_trend_last_24_months",
         "field": {
           "Column": {
             "Expression": {

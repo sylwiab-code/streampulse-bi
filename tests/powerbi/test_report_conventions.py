@@ -229,6 +229,36 @@ def test_names_are_readable_and_match_their_folders():
     assert bad == []
 
 
+def object_names(data: dict) -> Iterator[tuple[str, str]]:
+    """(kind, name) of a page or visual and of its filters, page binding, and binding parameters."""
+    yield "object", data["name"]
+    for container in (data, data.get("visual", {})):
+        for f in container.get("filterConfig", {}).get("filters", []):
+            yield "filter", f["name"]
+    if binding := data.get("pageBinding"):
+        yield "binding", binding["name"]
+        for parameter in binding.get("parameters", []):
+            yield "parameter", parameter["name"]
+
+
+def test_names_fit_the_desktop_limits():
+    # Desktop refuses to open a report with a name longer than 50 characters (a filter name
+    # included); the published schema does not say so. Filter names are unique in a report.
+    too_long, duplicates = [], []
+    for report in REPORTS:
+        filters: list[str] = []
+        files = [load(page) for page in pages(report)] + [v.data for v in visuals(report)]
+        for data in files:
+            for kind, name in object_names(data):
+                if not 1 <= len(name) <= 50:
+                    too_long.append(f"{report}: {kind} {name} ({len(name)})")
+                if kind == "filter":
+                    filters.append(name)
+        duplicates += [f"{report}: {name}" for name in set(filters) if filters.count(name) > 1]
+    assert too_long == []
+    assert duplicates == []
+
+
 def test_content_report_uses_no_financial_measures(model):
     financial = financial_measures(model)
     assert {"MRR (EUR)", "ARPU (EUR)", "LTV (EUR)", "CAC (EUR)"} <= financial

@@ -127,7 +127,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "content_engagement_watch_hours_vs_last_year_last_24_months",
+        "name": "watch_hours_vs_last_year_last_24_months",
         "field": {
           "Column": {
             "Expression": {
