@@ -294,6 +294,52 @@ def test_trend_visuals_ignore_the_period_slicer():
     assert wrong == []
 
 
+# Values Power BI Desktop accepts (its slicer formatting schema); an unknown value is shown as
+# another period ('CalendarMonths' appeared as calendar years).
+RELATIVE_RANGES = {"Last", "Next", "This"}
+RELATIVE_PERIODS = {
+    "None",
+    "Days",
+    "Weeks",
+    "Calendar Weeks",
+    "Months",
+    "Calendar Months",
+    "Years",
+    "Calendar Years",
+}
+
+
+def literal(properties: dict, name: str) -> str:
+    return properties[name]["expr"]["Literal"]["Value"].strip("'")
+
+
+def test_period_slicers_default_to_the_last_complete_month():
+    found = []
+    for v in visuals():
+        data = v.data["visual"].get("objects", {}).get("data", [{}])[0].get("properties", {})
+        if v.data["visual"]["visualType"] != "slicer" or literal(data, "mode") != "Relative":
+            continue
+        found.append(v.folder)
+        assert literal(data, "relativeRange") in RELATIVE_RANGES, v.page
+        assert literal(data, "relativePeriod") in RELATIVE_PERIODS, v.page
+        assert v.folder == "period_slicer", v.page
+        assert (
+            literal(data, "relativeRange"),
+            literal(data, "relativeDuration"),
+            literal(data, "relativePeriod"),
+        ) == (
+            "Last",
+            "1D",
+            "Calendar Months",
+        ), v.page
+        saved = v.data["visual"]["objects"]["general"][0]["properties"]["filter"]["filter"]
+        between = saved["Where"][0]["Condition"]["Between"]
+        for bound in ("LowerBound", "UpperBound"):  # the previous calendar month, both ends
+            span = between[bound]["DateSpan"]
+            assert span["TimeUnit"] == 2 and span["Expression"]["DateAdd"]["Amount"] == -1, v.page
+    assert len(found) == 5  # every page with a period slicer
+
+
 # ---------------------------------------------------------------- theme
 
 

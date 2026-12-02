@@ -62,7 +62,7 @@
             "relativePeriod": {
               "expr": {
                 "Literal": {
-                  "Value": "'CalendarMonths'"
+                  "Value": "'Calendar Months'"
                 }
               }
             }
