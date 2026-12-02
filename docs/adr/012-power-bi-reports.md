@@ -53,7 +53,7 @@ All options marked "Chosen" above, decided together on 2026-12-02.
 
 **Theme.** Six categorical colours, validated for colour-vision deficiency (worst adjacent ΔE 13.7) and at least 3:1 against the white visual background; blue and orange for gains and losses (never green and red); a one-hue blue gradient for the cohort heatmap; Segoe UI; no shadows; markers on lines. The values and the rules are in [docs/standards/report-design.md](../standards/report-design.md).
 
-**Update after the owner's Desktop pass (2026-12-02).** The PLAN page Subscriptions and Churn had too many visuals, so the owner split it into two pages: **Subscriptions and Trials** (trial conversion, MRR movements, plan mix; it stays page 2, as decided for trial conversion) and **Churn and Payments** (churn by type and market, failed payments). The business question IDs are unchanged. The header band of every page is 80 px high, from the owner's layout.
+**Update after the owner's Desktop pass (2026-12-02).** The PLAN page Subscriptions and Churn had too many visuals, so the owner split it into two pages: **Subscriptions and Trials** (trial conversion, MRR movements, plan mix; it stays page 2, as decided for trial conversion) and **Churn and Payments** (churn by type and market, failed payments). The business question IDs are unchanged. The header band of every page is 80 px high, from the owner's layout. On Market Deep Dive the owner removed the DE net-of-VAT chart, so the question on German MRR net of VAT (MD-05) was dropped; the measure stays in the model.
 
 ### Consequences
 

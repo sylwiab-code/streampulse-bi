@@ -60,6 +60,11 @@
       "source": "period_slicer",
       "target": "arpu_trend",
       "type": "NoFilter"
+    },
+    {
+      "source": "period_slicer",
+      "target": "fx_effect",
+      "type": "NoFilter"
     }
   ]
 }

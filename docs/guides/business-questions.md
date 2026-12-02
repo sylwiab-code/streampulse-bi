@@ -75,7 +75,6 @@ One market at a time, in its own currency, for market teams (row-level security 
 | MD-02 | How much of the EUR MRR change comes from exchange rates? | MRR Change (EUR) of the fx_effect movement by month | `market_deep_dive/fx_effect` | fx_effect is 0 in local currency |
 | MD-03 | How much do we spend per paid channel, and what does a new paying customer cost? | Marketing Spend (EUR), New Paying Customers, CAC (EUR) by Acquisition Channel | `market_deep_dive/acquisition_by_channel` | Paid channels only |
 | MD-04 | Is customer lifetime value high enough for the acquisition cost? | LTV (EUR), LTV to CAC | `market_deep_dive/kpi_cards`, `market_deep_dive/acquisition_by_channel` | LTV uses the market's ARPU and churn rate and does not change with the channel |
-| MD-05 | What is German MRR net of VAT? | DE MRR Net of VAT (EUR) | `market_deep_dive/de_mrr_net_of_vat` | Local extension for DE only |
 
 ## StreamPulse Content
 
@@ -98,3 +97,4 @@ Decided in ADR-012:
 
 - Questions the model cannot answer were dropped: churn rate or retention by plan or acquisition channel, MRR movements by plan, viewing by time of day, the effect of the price increase, and a market compared with all markets for a `Market` user.
 - The repeat-trial flag is not used or shown in the reports.
+- German MRR net of VAT (former MD-05) was dropped after the owner's Desktop pass: the `DE MRR Net of VAT (EUR)` measure stays in the model as the example local extension (ADR-002), but no report shows it.

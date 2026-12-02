@@ -52,7 +52,6 @@ exposures:
       - ref('kpi_trial_conversion_monthly')
       - ref('kpi_cohort_retention')
       - ref('kpi_cac_ltv_monthly')
-      - ref('kpi_de_mrr_net_of_vat')
       - ref('fct_mrr_movements')
       - ref('fct_payments')
       - ref('fct_viewing_sessions')
