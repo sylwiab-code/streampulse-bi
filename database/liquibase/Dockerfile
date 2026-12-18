@@ -1,5 +1,5 @@
 # Liquibase with the Snowflake JDBC driver (ADR-003). Built and run by run.py.
-FROM liquibase/liquibase:5.0.4@sha256:060f96efff4811ccf03957ff3160f21ea04139b89940640f8ad54a065cdc6906
+FROM liquibase/liquibase:5.0.5@sha256:215960c6d9530618ebd13d89fdd350df624b99c6f553d91a8ca4656baea2df1f
 
 # Files added from a URL default to mode 600 (root only); the container runs as `liquibase`.
 ADD --chmod=644 \
